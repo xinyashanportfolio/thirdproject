@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Our Location Map</title>
+
+
+  <li><a href="index.html">CAFE</a></li>
+      <li><a href="resume.html">RESUME</a></li>
+      <li><a href="favorites.html">FAVORITES</a></li>
+      <li><a href="map.html">MAP</a></li>
+<!-- Leaflet CSS -->
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+<style>
+
+/* ===== CSS ===== */
+
+body{
+    font-family: Arial, sans-serif;
+    text-align:center;
+    margin:0;
+}
+
+h1{
+    margin:20px;
+}
+
+#map{
+    height:500px;
+    width:90%;
+    margin:auto;
+    border:2px solid black;
+}
+
+/* Global Styles */
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    padding:0;
+    text-align:center;
+}
+
+h1{
+    margin:20px;
+}
+
+nav{
+    background-color:#333;
+    color:white;
+    padding:10px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 10px;
+}
+
+img{
+    max-width:100%;
+}
+
+/* Container example */
+.container{
+    padding:20px;
+}
+
+/* Slider */
+.slider img{
+    width:300px;
+    height:auto;
+    border:2px solid #333;
+}
+
+/* Map */
+#map{
+    height:400px;
+    width:90%;
+    margin:auto;
+    border:2px solid black;
+}
+
+/* Media Queries */
+
+/* Medium screens */
+@media (min-width:600px){
+    nav{display:flex; justify-content:space-around;}
+    body{padding:20px;}
+    h1{font-size:2rem;}
+}
+
+/* Large screens */
+@media (min-width:1000px){
+    .container{display:grid; grid-template-columns:1fr 1fr;}
+    h1{font-size:3rem;}
+    body{max-width:1200px; margin:auto;}
+    nav{justify-content:space-between;}
+}
+
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Our Location</h1>
+
+<div id="map"></div>
+
+<!-- Leaflet JavaScript -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+
+/* ===== JAVASCRIPT ===== */
+
+// Create Map
+var map = L.map('map').setView([43.0389, -87.9065], 13);
+
+// Map Tiles
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors'
+}).addTo(map);
+
+// Marker Feature
+var marker = L.marker([43.0389, -87.9065]).addTo(map);
+
+// Popup Feature
+marker.bindPopup("Our Location in Milwaukee").openPopup();
+
+// Circle Feature
+L.circle([43.0389, -87.9065], {
+    radius:600,
+    color:'red'
+}).addTo(map);
+
+
+
+document.addEventListener("DOMContentLoaded", function(){
+
+  /* ===== Picture Slider ===== */
+  const slider = document.getElementById("sliderImage");
+  if(slider){
+      const images = ["img1.jpg","img2.jpg","img3.jpg"];
+      let index = 0;
+      window.nextImage = function(){
+          index = (index+1)%images.length;
+          slider.src = images[index];
+      }
+      window.prevImage = function(){
+          index = (index-1+images.length)%images.length;
+          slider.src = images[index];
+      }
+  }
+
+  /* ===== Map ===== */
+  const mapDiv = document.getElementById("map");
+  if(mapDiv){
+      var map = L.map('map').setView([43.0389, -87.9065], 13);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+      }).addTo(map);
+      L.marker([43.0389, -87.9065]).addTo(map)
+        .bindPopup('Our Location').openPopup();
+      L.circle([43.0389, -87.9065], { radius:500, color:'red' }).addTo(map);
+  }
+
+});
+
+</script>
+
+</body>
+</html>

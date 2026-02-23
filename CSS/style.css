@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+/* ========== Global Styles (Same on all pages) ========== */
+
+body {
+  font-family: 'Poppins', Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  background-color: #f3e8ff;
+}
+
+ul:first-of-type {
+  list-style: none;
+  text-align: center;
+  padding: 1rem 0;
+  margin: 0;
+  background-color: #ffffff;
+}
+
+ul:first-of-type li {
+  display: inline-block;
+  margin: 0 1.5rem;
+}
+
+ul:first-of-type a {
+  text-decoration: none;
+  font-weight: 600;
+  color: #6a0dad;
+  font-size: 1rem;
+}
+
+h1 {
+  text-align: center;
+  font-size: 2.5rem;
+  margin: 2rem 0;
+}
+
+h2 {
+  font-size: 1.8rem;
+  margin-top: 2rem;
+}
+
+p {
+  margin-bottom: 1.5rem;
+}
+
+/* ========== FLUID PAGE (Index Page) ========== */
+
+body {
+  width: 80%;
+  margin: 0 auto;
+}
+
+/* ========== FIXED WIDTH PAGE (Resume) ========== */
+
+.resume-page {
+  max-width: 900px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  padding: 2rem;
+}
+
+/* ========== Favorites Page Styling ========== */
+
+.favorites-page img {
+  display: block;
+  margin: 1.5rem auto;
+  max-width: 60%;
+}
+
+.favorites-page ul {
+  margin-left: 2rem;
+}
+
+/* ========== Extra Styling for Creativity ========== */
+
+input[type="checkbox"] {
+  margin-right: 0.5rem;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
